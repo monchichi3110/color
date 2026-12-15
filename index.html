@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLOR DIAGNOSIS — Find Your Color.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 共通ヘッダー -->
+    <header class="site-header">
+      <div class="brand-mark">
+        <span class="brand-en">COLOR DIAGNOSIS</span>
+        <span class="brand-sub">24 COLORS ARCHIVE</span>
+      </div>
+      <button type="button" id="open-palette-btn" class="ghost-btn">
+        24 COLORS
+      </button>
+    </header>
+
+    <main class="main-stage">
+      <!-- ① TOP PAGE -->
+      <section id="top-screen" class="screen is-active" aria-label="トップページ">
+        <div class="hero-card">
+          <p class="eyebrow">PERSONAL MOOD &amp; COLOR</p>
+          <h1 class="hero-title">COLOR DIAGNOSIS</h1>
+          <p class="hero-catchcopy">Find Your Color.</p>
+          <p class="hero-desc">
+            10の質問に答えて、今のあなたの雰囲気や感性に響く「1色」を見つけるカラー診断。
+            24色のニュアンスカラーの中から、あなただけの色とキーワード、相性の良い色、
+            ラッキーアイテムをお届けします。診断後は60秒のクリックゲームにも挑戦できます。
+          </p>
+          <div class="sample-swatches" aria-hidden="true">
+            <span class="dot" style="background: #F7C6D0;"></span>
+            <span class="dot" style="background: #C8BFE7;"></span>
+            <span class="dot" style="background: #F5B887;"></span>
+            <span class="dot" style="background: #E6CCB2;"></span>
+            <span class="dot" style="background: #9DB4A0;"></span>
+            <span class="dot" style="background: #F6E58D;"></span>
+            <span class="dot" style="background: #A9D0E5;"></span>
+          </div>
+          <button type="button" id="start-diag-btn" class="primary-btn">
+            START
+          </button>
+        </div>
+
+        <!-- TOP追加要素：3ステップ紹介カード -->
+        <div class="how-to-section" aria-label="サイトの楽しみ方">
+          <p class="section-eyebrow">HOW TO ENJOY</p>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h2 class="step-title">10の質問に回答</h2>
+              <p class="step-desc">
+                服装や季節、部屋やカフェなど、直感に近い4択を10問選んでいきます。
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h2 class="step-title">24色から1色を発見</h2>
+              <p class="step-desc">
+                性格や長所、キーワードに加えて、相性の良い色とラッキーアイテムを表示します。
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h2 class="step-title">60秒ゲームで遊ぶ</h2>
+              <p class="step-desc">
+                診断後はあなたのカラーに染まったボタンで「1 MINUTE CHALLENGE」に挑戦できます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② QUESTION PAGE -->
+      <section id="question-screen" class="screen" aria-label="診断質問ページ">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="question-counter">Q.01 / 10</span>
+            <span id="progress-percent">10%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <p class="question-tag">QUESTION</p>
+          <h2 id="question-text" class="question-text">
+            質問文がここに表示されます。
+          </h2>
+
+          <div id="choices-list" class="choices-list"></div>
+
+          <div class="nav-actions">
+            <button type="button" id="back-btn" class="secondary-btn">BACK</button>
+            <button type="button" id="next-btn" class="primary-btn">NEXT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ RESULT PAGE -->
+      <section id="result-screen" class="screen" aria-label="診断結果ページ">
+        <div class="result-card">
+          <div id="result-swatch-banner" class="result-swatch" style="background-color: #C8BFE7;">
+            <span class="result-badge">YOUR COLOR</span>
+            <h2 id="result-color-name" class="result-color-name">ラベンダー</h2>
+            <p id="result-color-code" class="result-color-code">#C8BFE7</p>
+          </div>
+
+          <div class="result-body">
+            <p id="result-catchcopy" class="result-catchcopy">
+              繊細なロマンと透明感をまとう、優しい夢想家
+            </p>
+
+            <div class="info-block">
+              <h3 class="info-label">PERSONALITY</h3>
+              <p id="result-personality" class="info-text"></p>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-label">YOUR STRENGTH</h3>
+              <p id="result-strength" class="info-text"></p>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-label">KEYWORDS</h3>
+              <div id="result-keywords" class="keyword-list"></div>
+            </div>
+
+            <div class="result-subgrid">
+              <div class="sub-box">
+                <h3 class="info-label">BEST PARTNER</h3>
+                <div class="partner-row">
+                  <span id="result-partner-dot" class="mini-dot"></span>
+                  <span id="result-partner-name" class="partner-name"></span>
+                </div>
+                <p id="result-partner-desc" class="sub-note"></p>
+              </div>
+
+              <div class="sub-box">
+                <h3 class="info-label">LUCKY ITEM</h3>
+                <p id="result-lucky-item" class="lucky-item-text"></p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" id="try-again-btn" class="secondary-btn">
+                TRY AGAIN
+              </button>
+              <button type="button" id="go-game-btn" class="primary-btn">
+                1 MINUTE CHALLENGE へ
+              </button>
+            </div>
+
+            <div class="game-teaser">
+              <p class="teaser-title">NEXT CONTENT — 1 MINUTE CHALLENGE</p>
+              <p id="game-teaser-desc" class="teaser-desc">
+                60秒間で何回クリックできるかに挑戦！診断されたカラーをテーマにしたボタンで遊べます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 1 MINUTE CHALLENGE -->
+      <section id="game-screen" class="screen" aria-label="1分間クリックゲーム">
+        <div class="game-card">
+          <p class="eyebrow">MINI GAME</p>
+          <h2 class="game-title">1 MINUTE CHALLENGE</h2>
+          <p id="game-theme-badge" class="game-theme-badge">
+            THEME COLOR: DEFAULT PALETTE
+          </p>
+          <p class="game-desc">
+            制限時間は60秒。STARTを押したら、大きなボタンをできるだけたくさんクリックしよう！
+          </p>
+
+          <div class="hud-grid">
+            <div class="hud-box">
+              <span class="hud-label">TIME LEFT</span>
+              <strong id="game-timer" class="hud-value">60s</strong>
+            </div>
+            <div class="hud-box">
+              <span class="hud-label">SCORE</span>
+              <strong id="game-score" class="hud-value">0</strong>
+            </div>
+          </div>
+
+          <div class="tap-zone">
+            <button type="button" id="game-tap-btn" class="tap-circle-btn" disabled>
+              TAP!
+            </button>
+          </div>
+
+          <div id="game-result-box" class="game-result-box" hidden>
+            <p class="game-result-label">FINAL SCORE</p>
+            <p id="game-final-score" class="game-final-score">0 回</p>
+          </div>
+
+          <div class="game-controls">
+            <button type="button" id="game-start-btn" class="primary-btn">START</button>
+            <button type="button" id="game-retry-btn" class="secondary-btn">RETRY</button>
+            <button type="button" id="back-to-top-btn" class="ghost-btn">TOP へ戻る</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター追加要素：注意事項＆クレジット -->
+    <footer class="site-footer">
+      <p class="footer-note">
+        ※本診断は医学的・心理学的な性格検査や専門的なパーソナルカラー診断ではなく、色と好みを通して自分の雰囲気を楽しむエンターテインメントコンテンツです。
+      </p>
+      <p class="footer-copy">© COLOR DIAGNOSIS — Find Your Color.</p>
+    </footer>
+
+    <!-- 24色カラー図鑑モーダル -->
+    <div id="palette-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">COLLECTION</p>
+            <h2 id="palette-title" class="modal-title">24 COLORS PALETTE</h2>
+          </div>
+          <button type="button" id="close-palette-btn" class="ghost-btn">CLOSE</button>
+        </div>
+        <p class="modal-desc">
+          色相順に並べた24色のニュアンスカラー一覧です。カードをクリックするとその色の詳細を見られます。
+        </p>
+        <div id="palette-grid" class="palette-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
