@@ -463,7 +463,7 @@ const gameFinalScoreEl = document.getElementById("game-final-score");
 const gameStartBtn = document.getElementById("game-start-btn");
 const gameRetryBtn = document.getElementById("game-retry-btn");
 
-const GAME_DURATION = 60;
+const GAME_DURATION = 10;
 let timeLeft = GAME_DURATION;
 let clickScore = 0;
 let timerId = null;
@@ -633,7 +633,7 @@ function renderResult(colorData) {
 
   // 診断結果の色をミニゲームにも反映
   applyGameThemeColor(colorData);
-  gameTeaserDesc.textContent = `診断された「${colorData.name}」カラーのボタンで60秒クリックに挑戦できます！`;
+  gameTeaserDesc.textContent = `診断された「${colorData.name}」カラーのボタンで10秒クリックに挑戦できます！`;
 
   renderPaletteArchive();
 }
